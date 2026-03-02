@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Vista Bistro — Immersive 3D Experience</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-plate"></div>
+  <div class="loader-text">Bella Vista Bistro</div>
+  <div class="loader-bar"><div class="loader-fill" id="lf"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- CART FAB -->
+<button class="cart-fab" id="cartFab"><i class="fa-solid fa-basket-shopping"></i><span class="cart-badge" id="cartBadge">0</span></button>
+
+<!-- TOAST -->
+<div class="toast-box" id="toastBox">
+  <div class="toast-ttl">Added to Order!</div>
+  <div class="toast-msg" id="toastMsg"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top nvb py-3" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand nb-brand" href="#home">✦ Bella Vista</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nv">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nv">
+      <ul class="navbar-nav ms-auto gap-1 align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#about">Story</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#showcase">Flavors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+        <li class="nav-item ms-2"><a href="#reservation" class="btn-res"><span>Reserve a Table</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section id="home" class="hero">
+  <video autoplay muted loop playsinline class="hero-vid">
+    <source src="https://videos.pexels.com/video-files/30708795/13013764_360_640_30fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-grad"></div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="cb cb-tl"></div>
+  <div class="cb cb-br"></div>
+
+  <div class="hero-content container">
+    <div class="h-eye">Roma · Italy · Est. 1987</div>
+    <h1 class="h-title">Bella <span class="outline">Vista</span><br>Bistro</h1>
+    <p class="h-sub">Where passion meets the plate</p>
+    <div class="h-cta">
+      <a href="#menu" class="btn-hero-gold"><span>Explore Menu</span></a>
+      <a href="#reservation" class="btn-hero-out">Book a Table</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span class="sh-lbl">scroll</span>
+    <div class="sh-line"></div>
+  </div>
+</section>
+
+<!-- ════ ABOUT ════ -->
+<section id="about" class="py-5">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <!-- 3D Pasta plate left -->
+      <div class="col-lg-5 rv-l">
+        <div class="plate-scene">
+          <div class="plate-wrap dish-pasta" style="transform-style:preserve-3d;">
+            <!-- Steam -->
+            <div class="steam-wrap" style="bottom:110%; left:50%; transform:translateX(-50%);">
+              <div class="steam st1"></div>
+              <div class="steam st2"></div>
+              <div class="steam st3"></div>
+            </div>
+            <div class="pasta-plate">
+              <div class="pasta-mound">
+                <div class="noodle n1"></div>
+                <div class="noodle n2"></div>
+                <div class="noodle n3"></div>
+                <div class="noodle n4"></div>
+                <div class="noodle n5"></div>
+                <div class="sauce s1"></div>
+                <div class="sauce s2"></div>
+                <div class="sauce s3"></div>
+                <div class="basil b1"></div>
+                <div class="basil b2"></div>
+                <div class="cheese c1"></div>
+                <div class="cheese c2"></div>
+                <div class="cheese c3"></div>
+              </div>
+            </div>
+            <div class="plate-shadow" style="width:220px;height:40px;left:0;bottom:-30px;"></div>
+          </div>
+        </div>
+      </div>
+      <!-- About text right -->
+      <div class="col-lg-7 rv-r">
+        <div class="s-eye">Our Heritage</div>
+        <h2 class="s-title" style="color:var(--ember);">A Legacy of<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2em;">Italian Excellence</em></h2>
+        <div class="s-div left"></div>
+        <p style="color:var(--muted);line-height:1.95;font-size:1.05rem;margin-bottom:1.2rem;">Nestled in the heart of Roma since 1987, Bella Vista Bistro has been the silent keeper of Italian culinary tradition. Our chefs hand-craft each dish with ingredients sourced directly from Tuscan farms.</p>
+        <p style="color:var(--muted);line-height:1.95;font-size:1.05rem;margin-bottom:2rem;">Every plate is a canvas painted with centuries-old recipes, a drop of innovation, and the warmth of a family table. Come taste the difference that love makes.</p>
+        <div class="row g-3">
+          <div class="col-4"><div class="stat-card"><div class="stat-num" data-target="37" data-suffix="+">37+</div><div class="stat-lbl">Years Open</div></div></div>
+          <div class="col-4"><div class="stat-card"><div class="stat-num" data-target="4.9" data-suffix="★">4.9★</div><div class="stat-lbl">Avg Rating</div></div></div>
+          <div class="col-4"><div class="stat-card"><div class="stat-num" data-target="12000" data-suffix="+">12k+</div><div class="stat-lbl">Happy Guests</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MENU ════ -->
+<section id="menu" class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5 rv">
+      <div class="s-eye">Chef's Selection</div>
+      <h2 class="s-title">Our <span style="color:var(--gold);">3D Menu</span></h2>
+      <div class="s-div"></div>
+      <p style="color:rgba(253,244,227,.45);max-width:480px;margin:0 auto;font-size:.9rem;">Hover each dish to see it lift off the table. Click <strong style="color:var(--gold);">+</strong> to add to your reservation order.</p>
+    </div>
+
+    <div class="menu-tabs d-flex justify-content-center gap-2 flex-wrap mb-5 rv">
+      <button class="btn active" onclick="filterMenu('all',this)">All Dishes</button>
+      <button class="btn" onclick="filterMenu('pasta',this)">Pasta</button>
+      <button class="btn" onclick="filterMenu('pizza',this)">Pizza</button>
+      <button class="btn" onclick="filterMenu('seafood',this)">Seafood</button>
+      <button class="btn" onclick="filterMenu('dessert',this)">Dessert</button>
+    </div>
+
+    <div class="row g-4" id="menuGrid">
+
+      <!-- PASTA -->
+      <div class="col-lg-4 col-md-6 mc-wrap rv menu-item" data-cat="pasta">
+        <div class="mc" id="mc0">
+          <div class="mc-stage">
+            <div class="mc-stage-bg"></div>
+            <div class="mc-glow"></div>
+            <!-- 3D Pasta in card -->
+            <div style="perspective:600px;position:relative;">
+              <div style="transform:rotateX(20deg) rotateY(-10deg);transform-style:preserve-3d;position:relative;">
+                <!-- steam -->
+                <div style="position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:80px;pointer-events:none;">
+                  <div class="steam st1" style="left:15px;"></div>
+                  <div class="steam st2" style="left:35px;"></div>
+                  <div class="steam st3" style="left:55px;"></div>
+                </div>
+                <div class="pasta-plate" style="width:170px;height:170px;">
+                  <div class="pasta-mound" style="width:100px;height:70px;">
+                    <div class="noodle n1" style="width:70px;height:11px;top:6px;left:6px;"></div>
+                    <div class="noodle n2" style="width:85px;height:10px;top:19px;left:2px;"></div>
+                    <div class="noodle n3" style="width:65px;height:10px;top:31px;left:9px;"></div>
+                    <div class="noodle n4" style="width:78px;height:10px;top:43px;left:3px;"></div>
+                    <div class="noodle n5" style="width:55px;height:10px;top:53px;left:15px;"></div>
+                    <div class="sauce s1" style="width:22px;height:17px;top:7px;left:30px;"></div>
+                    <div class="sauce s2" style="width:16px;height:12px;top:23px;right:15px;"></div>
+                    <div class="sauce s3" style="width:12px;height:10px;top:42px;left:14px;"></div>
+                    <div class="basil b1"></div>
+                    <div class="cheese c1"></div>
+                    <div class="cheese c2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mc-info">
+            <div class="d-flex gap-2 mb-2"><span class="mc-tag tag-v">Vegetarian</span><span class="mc-tag tag-s">Signature</span></div>
+            <div class="mc-name">Pasta Classica</div>
+            <div class="mc-desc">Tagliatelle · Wild porcini mushrooms · Parmesan cream · Fresh thyme · Black pepper</div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="mc-price">$24</div>
+              <button class="add-btn" onclick="addToCart('Pasta Classica','$24')"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIZZA -->
+      <div class="col-lg-4 col-md-6 mc-wrap rv menu-item" data-cat="pizza" style="transition-delay:.1s">
+        <div class="mc">
+          <div class="mc-stage">
+            <div class="mc-stage-bg"></div>
+            <div class="mc-glow"></div>
+            <div style="perspective:600px;position:relative;">
+              <div style="transform:rotateX(20deg) rotateY(10deg);transform-style:preserve-3d;">
+                <div class="pizza-plate" style="width:170px;height:170px;">
+                  <div class="pizza-base" style="width:135px;height:135px;">
+                    <div class="pizza-crust"></div>
+                    <div class="pizza-sauce-layer"></div>
+                    <div class="pizza-cheese-layer"></div>
+                    <div class="topping tp-pep p1" style="width:17px;height:17px;top:30px;left:36px;"></div>
+                    <div class="topping tp-pep p2" style="width:15px;height:15px;top:44px;right:32px;"></div>
+                    <div class="topping tp-pep p3" style="width:14px;height:14px;top:62px;left:42px;"></div>
+                    <div class="topping tp-pep p4" style="width:15px;height:15px;top:72px;right:40px;"></div>
+                    <div class="topping tp-olive o1" style="top:38px;right:48px;"></div>
+                    <div class="topping tp-olive o2" style="top:78px;left:34px;"></div>
+                    <div class="basil-pizza bp1" style="top:52px;left:28px;"></div>
+                    <div class="basil-pizza bp2" style="top:70px;right:30px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mc-info">
+            <div class="d-flex gap-2 mb-2"><span class="mc-tag tag-s">Stone Baked</span><span class="mc-tag tag-v">Veg Option</span></div>
+            <div class="mc-name">Vista Pizza</div>
+            <div class="mc-desc">San Marzano DOP · Bufala mozzarella · Pepperoni · Olives · Fresh basil</div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="mc-price">$18</div>
+              <button class="add-btn" onclick="addToCart('Vista Pizza','$18')"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEA BASS -->
+      <div class="col-lg-4 col-md-6 mc-wrap rv menu-item" data-cat="seafood" style="transition-delay:.2s">
+        <div class="mc">
+          <div class="mc-stage">
+            <div class="mc-stage-bg"></div>
+            <div class="mc-glow"></div>
+            <div style="perspective:600px;position:relative;">
+              <div style="transform:rotateX(18deg) rotateY(-8deg);transform-style:preserve-3d;">
+                <div class="fish-plate" style="width:200px;height:140px;border-radius:50%;">
+                  <div class="fish-body" style="width:125px;height:50px;top:50%;left:50%;transform:translate(-50%,-55%);">
+                    <div class="fish-hl"></div>
+                    <div class="fish-tail"></div>
+                  </div>
+                  <div class="lemon" style="width:28px;height:28px;top:22px;right:24px;"></div>
+                  <div class="herb hr1"></div>
+                  <div class="herb hr2"></div>
+                  <div class="herb hr3"></div>
+                  <div class="sauce-line"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mc-info">
+            <div class="d-flex gap-2 mb-2"><span class="mc-tag tag-s">Sea Bass</span><span class="mc-tag tag-l">Chef's Pick</span></div>
+            <div class="mc-name">Branzino Royale</div>
+            <div class="mc-desc">Mediterranean sea bass · Lemon · Capers · Rosemary potatoes · Extra virgin olive oil</div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="mc-price">$32</div>
+              <button class="add-btn" onclick="addToCart('Branzino Royale','$32')"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIRAMISU -->
+      <div class="col-lg-4 col-md-6 mc-wrap rv menu-item" data-cat="dessert" style="transition-delay:.3s">
+        <div class="mc">
+          <div class="mc-stage">
+            <div class="mc-stage-bg"></div>
+            <div class="mc-glow"></div>
+            <div style="perspective:600px;position:relative;">
+              <div style="transform:rotateX(22deg) rotateY(12deg);transform-style:preserve-3d;" class="dish-tira">
+                <div class="tira-plate" style="width:160px;height:130px;border-radius:50%;">
+                  <div class="tira-body" style="width:100px;height:50px;top:50%;left:50%;transform:translate(-50%,-55%);">
+                    <div class="tira-layer1"></div>
+                    <div class="tira-layer2"></div>
+                    <div class="tira-layer3"></div>
+                    <div class="tira-dust"></div>
+                    <div class="tira-cocoa"></div>
+                    <div class="cream-swirl"></div>
+                  </div>
+                  <div class="coffee-bean cb1"></div>
+                  <div class="coffee-bean cb2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mc-info">
+            <div class="d-flex gap-2 mb-2"><span class="mc-tag tag-v">Vegetarian</span><span class="mc-tag tag-s">House Made</span></div>
+            <div class="mc-name">Tiramisù Classico</div>
+            <div class="mc-desc">Mascarpone · Ladyfingers · Espresso · Dark cocoa · Marsala wine reduction</div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="mc-price">$14</div>
+              <button class="add-btn" onclick="addToCart('Tiramisù Classico','$14')"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RISOTTO -->
+      <div class="col-lg-4 col-md-6 mc-wrap rv menu-item" data-cat="pasta" style="transition-delay:.4s">
+        <div class="mc">
+          <div class="mc-stage">
+            <div class="mc-stage-bg"></div>
+            <div class="mc-glow"></div>
+            <div style="perspective:600px;position:relative;">
+              <div style="transform:rotateX(20deg) rotateY(-12deg);transform-style:preserve-3d;position:relative;">
+                <div style="position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:80px;pointer-events:none;">
+                  <div class="steam st1" style="left:10px;--dur:3s;"></div>
+                  <div class="steam st2" style="left:30px;--dur:2.4s;--del:.4s;"></div>
+                  <div class="steam st3" style="left:50px;--dur:3.5s;--del:.9s;"></div>
+                </div>
+                <div class="pasta-plate" style="width:170px;height:170px;background:radial-gradient(circle at 38% 32%,#fff 0%,#f8edd8 25%,#eeddc0 55%,#d8c098 80%,#c4a878 100%);">
+                  <!-- Risotto mound -->
+                  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);width:120px;height:80px;">
+                    <!-- Rice texture layers -->
+                    <div style="position:absolute;bottom:0;left:0;right:0;height:70px;background:radial-gradient(ellipse at 45% 40%,#f0d870,#d4a830,#b08010);border-radius:40% 40% 30% 30%;box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 4px 12px rgba(255,220,80,.3);overflow:hidden;">
+                      <!-- Rice dots -->
+                      <div style="position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><ellipse cx=%228%22 cy=%228%22 rx=%223%22 ry=%221.5%22 fill=%22rgba(255,255,200,.4)%22 transform=%22rotate(30 8 8)%22/><ellipse cx=%2222%22 cy=%2214%22 rx=%223%22 ry=%221.5%22 fill=%22rgba(255,255,200,.35)%22 transform=%22rotate(-20 22 14)%22/><ellipse cx=%2232%22 cy=%228%22 rx=%223%22 ry=%221.5%22 fill=%22rgba(255,255,200,.4)%22 transform=%22rotate(15 32 8)%22/><ellipse cx=%2210%22 cy=%2224%22 rx=%223%22 ry=%221.5%22 fill=%22rgba(255,255,200,.3)%22 transform=%22rotate(45 10 24)%22/><ellipse cx=%2228%22 cy=%2228%22 rx=%223%22 ry=%221.5%22 fill=%22rgba(255,255,200,.35)%22 transform=%22rotate(-30 28 28)%22/></svg>') repeat;"></div>
+                      <!-- Truffle shaving -->
+                      <div style="position:absolute;top:15px;left:40px;width:30px;height:20px;background:linear-gradient(135deg,#2a1208,#1a0804);border-radius:50%;opacity:.9;box-shadow:0 3px 8px rgba(0,0,0,.4);"></div>
+                      <div style="position:absolute;top:30px;left:20px;width:20px;height:14px;background:linear-gradient(135deg,#3a1a10,#1a0804);border-radius:50%;opacity:.8;"></div>
+                    </div>
+                    <!-- Herb garnish -->
+                    <div style="position:absolute;top:5px;right:10px;width:25px;height:12px;background:linear-gradient(135deg,#3a8830,#2a6820);border-radius:50%;box-shadow:0 3px 6px rgba(0,0,0,.2);"></div>
+                    <!-- Gold oil drizzle -->
+                    <div style="position:absolute;top:18px;left:8px;right:8px;height:2px;background:linear-gradient(to right,transparent,rgba(255,200,0,.6),transparent);border-radius:2px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mc-info">
+            <div class="d-flex gap-2 mb-2"><span class="mc-tag tag-l">Luxury</span><span class="mc-tag tag-v">Vegetarian</span></div>
+            <div class="mc-name">Risotto al Tartufo</div>
+            <div class="mc-desc">Carnaroli rice · Black truffle · Parmigiano 36mo · Bone broth · White wine reduction</div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="mc-price">$36</div>
+              <button class="add-btn" onclick="addToCart('Risotto al Tartufo','$36')"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOBSTER PIZZA -->
+      <div class="col-lg-4 col-md-6 mc-wrap rv menu-item" data-cat="pizza seafood" style="transition-delay:.5s">
+        <div class="mc">
+          <div class="mc-stage">
+            <div class="mc-stage-bg"></div>
+            <div class="mc-glow"></div>
+            <div style="perspective:600px;position:relative;">
+              <div style="transform:rotateX(20deg) rotateY(8deg);transform-style:preserve-3d;">
+                <div class="pizza-plate" style="width:170px;height:170px;">
+                  <div class="pizza-base" style="width:135px;height:135px;">
+                    <div class="pizza-crust"></div>
+                    <div class="pizza-sauce-layer" style="background:radial-gradient(circle,#ffe0a0,#f0c060);opacity:.95;"></div>
+                    <div class="pizza-cheese-layer" style="background:radial-gradient(circle at 45% 42%,rgba(255,255,220,.9),rgba(250,240,180,.7));"></div>
+                    <!-- Lobster pieces -->
+                    <div style="position:absolute;top:28px;left:30px;width:40px;height:18px;background:linear-gradient(135deg,#e05020,#c03010);border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.3);transform:rotate(-15deg);"></div>
+                    <div style="position:absolute;top:60px;right:22px;width:30px;height:14px;background:linear-gradient(135deg,#d84818,#b82808);border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.25);transform:rotate(20deg);"></div>
+                    <div style="position:absolute;top:80px;left:38px;width:35px;height:14px;background:linear-gradient(135deg,#e05020,#c03010);border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.25);transform:rotate(-5deg);"></div>
+                    <!-- Gold flakes -->
+                    <div style="position:absolute;top:42px;left:58px;width:8px;height:4px;background:rgba(255,210,0,.85);border-radius:2px;transform:rotate(30deg);"></div>
+                    <div style="position:absolute;top:68px;left:36px;width:6px;height:3px;background:rgba(255,210,0,.75);border-radius:2px;transform:rotate(-20deg);"></div>
+                    <!-- Micro greens -->
+                    <div class="basil-pizza" style="top:50px;left:20px;background:linear-gradient(135deg,#5ab040,#3a8020);transform:rotate(10deg);width:16px;height:10px;"></div>
+                    <div class="basil-pizza" style="top:88px;right:28px;background:linear-gradient(135deg,#5ab040,#3a8020);transform:rotate(-25deg);width:14px;height:8px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mc-info">
+            <div class="d-flex gap-2 mb-2"><span class="mc-tag tag-l">Luxury</span><span class="mc-tag tag-s">Limited</span></div>
+            <div class="mc-name">Aragosta Pizza</div>
+            <div class="mc-desc">Maine lobster · Truffle cream · Burrata · Micro greens · Edible gold flakes</div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="mc-price">$58</div>
+              <button class="add-btn" onclick="addToCart('Aragosta Pizza','$58')"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /menuGrid -->
+  </div>
+</section>
+
+<!-- ════ EXPERIENCE ════ -->
+<section id="experience" class="py-5">
+  <div class="container py-5 position-relative">
+    <div class="text-center mb-5 rv">
+      <div class="s-eye" style="color:rgba(255,255,255,.6);">More Than Dining</div>
+      <h2 class="s-title" style="color:#fff;">The <span style="color:var(--gold2);">Bella Vista</span> Experience</h2>
+      <div class="s-div"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 rv" style="transition-delay:0s"><div class="exp-card"><span class="exp-icon-3d" style="--ib:3s;">🍷</span><div class="exp-title">Sommelier Service</div><div class="exp-text">Our expert sommelier pairs the perfect vintage from over 200 Italian labels to complement every dish.</div></div></div>
+      <div class="col-lg-3 col-md-6 rv" style="transition-delay:.15s"><div class="exp-card"><span class="exp-icon-3d" style="--ib:3.5s;">👨‍🍳</span><div class="exp-title">Chef's Table</div><div class="exp-text">An exclusive 6-seat experience at the pass — watch culinary magic unfold right before your eyes.</div></div></div>
+      <div class="col-lg-3 col-md-6 rv" style="transition-delay:.3s"><div class="exp-card"><span class="exp-icon-3d" style="--ib:4s;">🌿</span><div class="exp-title">Farm to Table</div><div class="exp-text">We source from organic farms in Tuscany and Sicily, harvested fresh each morning before service.</div></div></div>
+      <div class="col-lg-3 col-md-6 rv" style="transition-delay:.45s"><div class="exp-card"><span class="exp-icon-3d" style="--ib:2.8s;">🎻</span><div class="exp-title">Live Music</div><div class="exp-text">Every Friday and Saturday, an intimate jazz quartet creates the perfect evening atmosphere.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 3D ORBITAL SHOWCASE ════ -->
+<section id="showcase" class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-4 rv">
+      <div class="s-eye">Our Universe of Flavor</div>
+      <h2 class="s-title">A <span style="color:var(--gold);">Galaxy</span> of Taste</h2>
+      <div class="s-div"></div>
+    </div>
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 rv-l">
+        <div class="orbital-scene">
+          <!-- Ambient rings -->
+          <div class="amb-ring ar1"></div>
+          <div class="amb-ring ar2"></div>
+          <div class="amb-ring ar3"></div>
+          <!-- Orbital ring with food items -->
+          <div class="orbital-ring" id="oRing">
+            <div class="orb-item oi1" style="transform:translate(-50%,-50%) translateX(-180px);">🍝</div>
+            <div class="orb-item oi2" style="transform:translate(-50%,-50%) translateX(-90px) translateY(-156px);">🍕</div>
+            <div class="orb-item oi3" style="transform:translate(-50%,-50%) translateX(90px) translateY(-156px);">🐟</div>
+            <div class="orb-item oi4" style="transform:translate(-50%,-50%) translateX(180px);">🍷</div>
+            <div class="orb-item oi5" style="transform:translate(-50%,-50%) translateX(90px) translateY(156px);">🧀</div>
+            <div class="orb-item oi6" style="transform:translate(-50%,-50%) translateX(-90px) translateY(156px);">🍰</div>
+          </div>
+          <!-- Center plate -->
+          <div class="center-dish">
+            <div class="center-plate-big">🌟</div>
+            <div class="center-label">Bella Vista</div>
+            <div class="center-sub">Est. Roma 1987</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 rv-r">
+        <div class="s-eye">Six Pillars of Excellence</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--cream);margin-bottom:1.2rem;">Crafted with <em>obsession</em>, served with <em>love</em></h3>
+        <p style="color:rgba(253,244,227,.55);line-height:1.95;margin-bottom:2rem;">Each orbit represents a pillar of our kitchen philosophy — pasta handmade daily, pizza stone-baked to perfection, seafood sourced fresh at sunrise, wines selected by our master sommelier, cheeses aged to their prime, and desserts that tell a story.</p>
+        <div class="row g-3">
+          <div class="col-6"><div style="display:flex;gap:.8rem;align-items:center;"><span style="font-size:1.8rem;">🍝</span><div><div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:.95rem;">Handmade Pasta</div><div style="font-size:.78rem;color:rgba(253,244,227,.45);">Fresh daily</div></div></div></div>
+          <div class="col-6"><div style="display:flex;gap:.8rem;align-items:center;"><span style="font-size:1.8rem;">🍕</span><div><div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:.95rem;">Stone Pizza</div><div style="font-size:.78rem;color:rgba(253,244,227,.45);">900°F wood oven</div></div></div></div>
+          <div class="col-6"><div style="display:flex;gap:.8rem;align-items:center;"><span style="font-size:1.8rem;">🐟</span><div><div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:.95rem;">Fresh Seafood</div><div style="font-size:.78rem;color:rgba(253,244,227,.45);">Market morning</div></div></div></div>
+          <div class="col-6"><div style="display:flex;gap:.8rem;align-items:center;"><span style="font-size:1.8rem;">🍷</span><div><div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:.95rem;">200+ Wines</div><div style="font-size:.78rem;color:rgba(253,244,227,.45);">Italian cellar</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ GALLERY ════ -->
+<section id="gallery" class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5 rv">
+      <div class="s-eye">Visual Feast</div>
+      <h2 class="s-title">A Feast for the <span style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic;">Eyes</span></h2>
+      <div class="s-div"></div>
+    </div>
+    <div class="gal-grid rv">
+      <div class="gal-item gi1"><div class="gal-food-bg" style="background:linear-gradient(135deg,#2c1810,#4a2018);font-size:8rem;">🍝</div><div class="gal-overlay"><div class="gal-lbl">Handmade Pasta</div></div><div class="gal-tag">Signature</div></div>
+      <div class="gal-item"><div class="gal-food-bg" style="background:linear-gradient(135deg,#1a220a,#2a380a);">🥗</div><div class="gal-overlay"><div class="gal-lbl">Garden Salads</div></div><div class="gal-tag">Fresh</div></div>
+      <div class="gal-item"><div class="gal-food-bg" style="background:linear-gradient(135deg,#200a0a,#380808);">🍕</div><div class="gal-overlay"><div class="gal-lbl">Stone-Baked Pizza</div></div><div class="gal-tag">Hot</div></div>
+      <div class="gal-item gi4"><div class="gal-food-bg" style="background:linear-gradient(135deg,#200a18,#38082a);font-size:8rem;">🍷</div><div class="gal-overlay"><div class="gal-lbl">Curated Wines</div></div><div class="gal-tag">200+ Labels</div></div>
+      <div class="gal-item"><div class="gal-food-bg" style="background:linear-gradient(135deg,#0a1820,#082030);">🐟</div><div class="gal-overlay"><div class="gal-lbl">Fresh Seafood</div></div><div class="gal-tag">Daily Catch</div></div>
+      <div class="gal-item"><div class="gal-food-bg" style="background:linear-gradient(135deg,#20180a,#382808);">🍰</div><div class="gal-overlay"><div class="gal-lbl">Artisan Desserts</div></div><div class="gal-tag">House Made</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TESTIMONIALS ════ -->
+<section id="testimonials" class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5 rv">
+      <div class="s-eye" style="color:var(--gold);">Guest Stories</div>
+      <h2 class="s-title" style="color:var(--ember);">What Our <em style="font-family:'Cormorant Garamond',serif;">Guests Say</em></h2>
+      <div class="s-div"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 rv" style="transition-delay:0s"><div class="tc"><div class="big-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-q">"The truffle risotto transported me to Florence. Every bite held a memory I'll carry for a lifetime."</p><div class="tc-name">Sophia Marchetti</div><div class="tc-loc">Milan · Verified Guest</div></div></div>
+      <div class="col-lg-4 rv" style="transition-delay:.15s"><div class="tc"><div class="big-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-q">"The chef's table experience was theatrical perfection. Watching the pasta being made was mesmerizing."</p><div class="tc-name">James Whitmore</div><div class="tc-loc">London · Verified Guest</div></div></div>
+      <div class="col-lg-4 rv" style="transition-delay:.3s"><div class="tc"><div class="big-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-q">"Our anniversary dinner was flawless. The sommelier's wine pairing with the Branzino was extraordinary."</p><div class="tc-name">Elena & Marco Russo</div><div class="tc-loc">Roma · Verified Guest</div></div></div>
+    </div>
+    <div class="text-center mt-5 rv">
+      <p style="color:var(--muted);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem;">Share Your Experience</p>
+      <div id="starWrap">
+        <button class="star-btn" onclick="rate(1)">★</button>
+        <button class="star-btn" onclick="rate(2)">★</button>
+        <button class="star-btn" onclick="rate(3)">★</button>
+        <button class="star-btn" onclick="rate(4)">★</button>
+        <button class="star-btn" onclick="rate(5)">★</button>
+      </div>
+      <div id="ratingMsg" style="min-height:1.5rem;margin-top:.6rem;font-family:'Cinzel Decorative',serif;font-size:.85rem;color:var(--ember);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ RESERVATION ════ -->
+<section id="reservation" class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5 rv">
+      <div class="s-eye">Make a Reservation</div>
+      <h2 class="s-title">Reserve <span style="color:var(--gold);">Your Table</span></h2>
+      <div class="s-div"></div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7 rv">
+        <div class="rf-card">
+          <form id="resForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">Full Name</label><input type="text" class="form-control" id="rn" placeholder="Your name" required></div>
+              <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" id="re" placeholder="you@example.com" required></div>
+              <div class="col-md-6"><label class="form-label">Date</label><input type="date" class="form-control" id="rd" required></div>
+              <div class="col-md-6"><label class="form-label">Time</label>
+                <select class="form-select" id="rt" required>
+                  <option value="">Select time</option>
+                  <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+                  <option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option>
+                </select>
+              </div>
+              <div class="col-md-6"><label class="form-label">Guests</label><input type="number" class="form-control" id="rg" min="1" max="12" value="2" required></div>
+              <div class="col-md-6"><label class="form-label">Occasion</label>
+                <select class="form-select" id="ro">
+                  <option value="">None</option>
+                  <option>Birthday 🎂</option><option>Anniversary 💑</option>
+                  <option>Business Dinner 💼</option><option>Date Night 🌹</option><option>Family Gathering 👨‍👩‍👧‍👦</option>
+                </select>
+              </div>
+              <div class="col-12"><label class="form-label">Special Requests</label><textarea class="form-control" id="rnote" rows="3" placeholder="Dietary needs, allergies, special setup…"></textarea></div>
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn-res w-100 py-3 d-block text-center" style="font-size:.8rem;letter-spacing:.22em;"><span>✦ Confirm Reservation ✦</span></button>
+              </div>
+              <div class="col-12 text-center"><div id="resFb" style="min-height:1.5rem;font-family:'Cinzel Decorative',serif;font-size:.82rem;color:var(--gold);"></div></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section id="contact" class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5 rv">
+      <div class="s-eye" style="color:rgba(255,255,255,.5);">Come Visit</div>
+      <h2 class="s-title" style="color:#fff;">Find <span style="color:var(--gold2);">Bella Vista</span></h2>
+      <div class="s-div"></div>
+    </div>
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 rv-l">
+        <div class="d-flex flex-column gap-3">
+          <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div><div><div class="ci-lbl">Address</div><div class="ci-val">Piazza della Vista 7, 00186 Roma, Italy</div></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-clock"></i></div><div><div class="ci-lbl">Hours</div><div class="ci-val">Daily · 12:00 PM – Midnight</div></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-phone"></i></div><div><div class="ci-lbl">Reservations</div><div class="ci-val">+39 06 123 4567</div></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="fa-regular fa-envelope"></i></div><div><div class="ci-lbl">Email</div><div class="ci-val">hello@bellavista.it</div></div></div>
+        </div>
+        <div class="d-flex gap-3 mt-4">
+          <a href="#" class="social-a"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-a"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-a"><i class="fa-brands fa-tripadvisor"></i></a>
+          <a href="#" class="social-a"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-7 rv-r">
+        <div class="map-card">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.4825%2C41.8931%2C12.4945%2C41.9011&layer=mapnik&marker=41.897%2C12.4885" width="100%" height="380" style="border:0;display:block;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-md-4 text-center text-md-start">
+        <div class="f-brand">✦ Bella Vista</div>
+        <p style="color:rgba(253,244,227,.35);font-size:.8rem;margin-top:.4rem;">Piazza della Vista 7, Roma, Italy</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="d-flex justify-content-center gap-4 flex-wrap">
+          <a href="#about" class="f-link">Story</a>
+          <a href="#menu" class="f-link">Menu</a>
+          <a href="#gallery" class="f-link">Gallery</a>
+          <a href="#reservation" class="f-link">Reserve</a>
+        </div>
+      </div>
+      <div class="col-md-4 text-center text-md-end">
+        <p style="color:rgba(201,152,10,.45);font-size:.75rem;margin:0;">© 2025 Bella Vista Bistro</p>
+        <p style="color:rgba(253,244,227,.2);font-size:.7rem;margin-top:.2rem;">Crafted with passion in Roma 🇮🇹</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="scripts.js"></script>
+</head>
+<body>
